@@ -21,8 +21,8 @@ jobs:
       - uses: astral-sh/setup-uv@v10.4.2
         with:
           python-version: ${{ matrix.python-version }}
-      - run: uv sync --only-group publish
-      - run: uv run -m build
+      - run: uv sync --frozen --only-group publish
+      - run: uv run --no-sync -m build
   test-unittest:
     name: unittest
     runs-on: ${{ matrix.os }}
@@ -37,7 +37,7 @@ jobs:
       - uses: astral-sh/setup-uv@v10.4.2
         with:
           python-version: ${{ matrix.python-version }}
-      - run: uv sync --all-extras --group coverage
-      - run: uv run -m coverage run --branch --source . --omit "boilerplates/bundled_version_query/*" -m unittest -v
-      - run: uv run -m coverage report --show-missing
-      - run: uv run -m codecov --token ${{ secrets.CODECOV_TOKEN }}
+      - run: uv sync --frozen --all-extras --group coverage
+      - run: uv run --no-sync -m coverage run --branch --source . --omit "boilerplates/bundled_version_query/*" -m unittest -v
+      - run: uv run --no-sync -m coverage report --show-missing
+      - run: uv run --no-sync -m codecov --token ${{ secrets.CODECOV_TOKEN }}
