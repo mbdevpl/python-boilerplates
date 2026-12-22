@@ -30,9 +30,9 @@ sentry = [
     'sentry-sdk[pure_eval]~=2.5'
 ]
 setup = [
-    'docutils~=0.20',
+    'docutils>=0.23.2',
     'Pygments~=2.14',
-    'setuptools>=77.0.3'
+    'setuptools>=79.0'
 ]
 
 [dependency-groups]
@@ -47,8 +47,8 @@ flake518 = [
 mypy = [
     {include-group = 'test'},
     'mypy~=2.4',
-    'types-docutils~=0.20',
-    'types-setuptools>=70.0'
+    'types-docutils>=0.23.2',
+    'types-setuptools>=79.0'
 ]
 publish = [
     'build~=1.6',
@@ -68,7 +68,7 @@ test = [
 [build-system]
 build-backend = 'setuptools.build_meta'
 requires = [
-    'docutils~=0.23',
+    'docutils>=0.23.2',
     'GitPython~=3.1',
     'packaging~=26.3',
     'Pygments~=2.21',
